@@ -1,0 +1,71 @@
+# Peak Saunas sauna controller
+name: Sauna
+products:
+  - id: "wzojlesqswhsewj6"
+    manufacturer: "Peak Saunas"
+entities:
+  - entity: climate
+    translation_only_key: heater
+    dps:
+      - id: 101
+        name: hvac_mode
+        type: boolean
+        mapping:
+          - dps_val: true
+            value: heat
+          - dps_val: false
+            value: "off"
+      - id: 107
+        name: temperature
+        type: integer
+        unit: F
+        range:
+          min: 100
+          max: 194
+      - id: 108
+        name: current_temperature
+        type: integer
+  - entity: sensor
+    translation_key: time_remaining
+    class: duration
+    dps:
+      - id: 105
+        name: sensor
+        type: integer
+        unit: min
+  - entity: light
+    dps:
+      - id: 102
+        name: switch
+        type: boolean
+  # Function unknown; exposed read-only for visibility
+  - entity: binary_sensor
+    name: DP 109
+    category: diagnostic
+    dps:
+      - id: 109
+        name: sensor
+        type: boolean
+  # Values observed in the Smart Life app 2026-11-21; add any others here
+  - entity: select
+    name: Light color
+    icon: "mdi:palette"
+    dps:
+      - id: 110
+        name: option
+        type: string
+        mapping:
+          - dps_val: "Off"
+            value: "Off"
+          - dps_val: "White"
+            value: "White"
+          - dps_val: "Red"
+            value: "Red"
+          - dps_val: "Green"
+            value: "Green"
+          - dps_val: "Cyan"
+            value: "Cyan"
+          - dps_val: "Purple"
+            value: "Purple"
+          - dps_val: "Auto"
+            value: "Auto"
